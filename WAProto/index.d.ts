@@ -1769,7 +1769,8 @@ export namespace proto {
             AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
-            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97
         }
     }
 
@@ -4908,6 +4909,80 @@ export namespace proto {
         type $Shape = proto.CompanionEphemeralIdentity.$Properties;
     }
 
+    interface ICompanionRecoverySession extends proto.CompanionRecoverySession.$Properties {
+    }
+
+    class CompanionRecoverySession {
+        constructor(p?: proto.CompanionRecoverySession.$Properties);
+        $unknowns?: Uint8Array[];
+        recoverySessionPubKey?: (Uint8Array|null);
+        timestamp?: (number|Long|null);
+        primaryRecoveryPubKey?: (Uint8Array|null);
+        primaryIdentityPubKey?: (Uint8Array|null);
+        originalCompanionIdentityPubKey?: (Uint8Array|null);
+        static create(properties: proto.CompanionRecoverySession.$Shape): proto.CompanionRecoverySession & proto.CompanionRecoverySession.$Shape;
+        static create(properties?: proto.CompanionRecoverySession.$Properties): proto.CompanionRecoverySession;
+        static encode(m: proto.CompanionRecoverySession.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.CompanionRecoverySession & proto.CompanionRecoverySession.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.CompanionRecoverySession;
+        static toObject(m: proto.CompanionRecoverySession, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CompanionRecoverySession {
+        interface $Properties {
+            recoverySessionPubKey?: (Uint8Array|null);
+            timestamp?: (number|Long|null);
+            primaryRecoveryPubKey?: (Uint8Array|null);
+            primaryIdentityPubKey?: (Uint8Array|null);
+            originalCompanionIdentityPubKey?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.CompanionRecoverySession.$Properties;
+    }
+
+    interface ICompanionRecoverySessionSigned extends proto.CompanionRecoverySessionSigned.$Properties {
+    }
+
+    class CompanionRecoverySessionSigned {
+        constructor(p?: proto.CompanionRecoverySessionSigned.$Properties);
+        $unknowns?: Uint8Array[];
+        companionRecoverySession?: (Uint8Array|null);
+        sessionSignature?: (Uint8Array|null);
+        delegationSignature?: (Uint8Array|null);
+        companionRecoveryPubKey?: (Uint8Array|null);
+        companionRecoveryTimestamp?: (number|Long|null);
+        companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+        companionRecoveryKeyNewSig?: (Uint8Array|null);
+        companionIdentityPubKey?: (Uint8Array|null);
+        companionKemCiphertext?: (Uint8Array|null);
+        static create(properties: proto.CompanionRecoverySessionSigned.$Shape): proto.CompanionRecoverySessionSigned & proto.CompanionRecoverySessionSigned.$Shape;
+        static create(properties?: proto.CompanionRecoverySessionSigned.$Properties): proto.CompanionRecoverySessionSigned;
+        static encode(m: proto.CompanionRecoverySessionSigned.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.CompanionRecoverySessionSigned & proto.CompanionRecoverySessionSigned.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.CompanionRecoverySessionSigned;
+        static toObject(m: proto.CompanionRecoverySessionSigned, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CompanionRecoverySessionSigned {
+        interface $Properties {
+            companionRecoverySession?: (Uint8Array|null);
+            sessionSignature?: (Uint8Array|null);
+            delegationSignature?: (Uint8Array|null);
+            companionRecoveryPubKey?: (Uint8Array|null);
+            companionRecoveryTimestamp?: (number|Long|null);
+            companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+            companionRecoveryKeyNewSig?: (Uint8Array|null);
+            companionIdentityPubKey?: (Uint8Array|null);
+            companionKemCiphertext?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.CompanionRecoverySessionSigned.$Properties;
+    }
+
     interface IConfig extends proto.Config.$Properties {
     }
 
@@ -5576,6 +5651,7 @@ export namespace proto {
             canRequestFeedback?: (boolean|null);
             canBeReshared?: (boolean|null);
             canReceiveMultiReact?: (boolean|null);
+            canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
             static create(properties: proto.ContextInfo.FeatureEligibilities.$Shape): proto.ContextInfo.FeatureEligibilities & proto.ContextInfo.FeatureEligibilities.$Shape;
             static create(properties?: proto.ContextInfo.FeatureEligibilities.$Properties): proto.ContextInfo.FeatureEligibilities;
             static encode(m: proto.ContextInfo.FeatureEligibilities.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -5593,6 +5669,7 @@ export namespace proto {
                 canRequestFeedback?: (boolean|null);
                 canBeReshared?: (boolean|null);
                 canReceiveMultiReact?: (boolean|null);
+                canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.ContextInfo.FeatureEligibilities.$Properties;
@@ -5688,7 +5765,8 @@ export namespace proto {
             STREAMED_VIDEO_PARENT = 11,
             STREAMED_VIDEO_CHILD = 12,
             ORIGINAL_VIDEO_CHILD = 13,
-            ORIGINAL_IMAGE_CHILD = 14
+            ORIGINAL_IMAGE_CHILD = 14,
+            STREAMED_HEVC_VIDEO_CHILD = 15
         }
 
         interface IPartiallySelectedContent extends proto.ContextInfo.PartiallySelectedContent.$Properties {
@@ -7879,6 +7957,7 @@ export namespace proto {
         favoriteStickers: proto.StickerMetadata.$Properties[];
         omittedConversationMetadata?: (proto.OmittedConversationMetadata.$Properties|null);
         omittedConversationMetadataSnapshotId?: (string|null);
+        spieKey?: (Uint8Array|null);
         static create(properties: proto.HistorySync.$Shape): proto.HistorySync & proto.HistorySync.$Shape;
         static create(properties?: proto.HistorySync.$Properties): proto.HistorySync;
         static encode(m: proto.HistorySync.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -7914,6 +7993,7 @@ export namespace proto {
             favoriteStickers?: (proto.StickerMetadata.$Properties[]|null);
             omittedConversationMetadata?: (proto.OmittedConversationMetadata.$Properties|null);
             omittedConversationMetadataSnapshotId?: (string|null);
+            spieKey?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -7940,6 +8020,7 @@ export namespace proto {
           favoriteStickers?: proto.StickerMetadata.$Shape[]|null;
           omittedConversationMetadata?: proto.OmittedConversationMetadata.$Shape|null;
           omittedConversationMetadataSnapshotId?: string|null;
+          spieKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -8369,7 +8450,8 @@ export namespace proto {
         embeddedAction?: (boolean|null);
         tapAction?: (proto.TapLinkAction.$Properties|null);
         pixKey?: (proto.StatusPixKey.$Properties|null);
-        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+        sticker?: (proto.Message.StickerMessage.$Properties|null);
+        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
         static create(properties: proto.InteractiveAnnotation.$Shape): proto.InteractiveAnnotation & proto.InteractiveAnnotation.$Shape;
         static create(properties?: proto.InteractiveAnnotation.$Properties): proto.InteractiveAnnotation;
         static encode(m: proto.InteractiveAnnotation.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -8391,7 +8473,8 @@ export namespace proto {
             embeddedAction?: (boolean|null);
             tapAction?: (proto.TapLinkAction.$Properties|null);
             pixKey?: (proto.StatusPixKey.$Properties|null);
-            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+            sticker?: (proto.Message.StickerMessage.$Properties|null);
+            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -8404,9 +8487,10 @@ export namespace proto {
           embeddedAction?: boolean|null;
           tapAction?: proto.TapLinkAction.$Shape|null;
           pixKey?: proto.StatusPixKey.$Shape|null;
+          sticker?: proto.Message.StickerMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape })
+          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null; sticker?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape; sticker?: null }|{ action?: "sticker"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker: proto.Message.StickerMessage.$Shape })
         );
 
         enum StatusLinkType {
@@ -9003,6 +9087,7 @@ export namespace proto {
         vpcRequestMessage?: (proto.Message.VpcRequestMessage.$Properties|null);
         instantVideoMessage?: (proto.Message.VideoMessage.$Properties|null);
         paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
+        audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
         static create(properties: proto.Message.$Shape): proto.Message & proto.Message.$Shape;
         static create(properties?: proto.Message.$Properties): proto.Message;
         static encode(m: proto.Message.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9135,6 +9220,7 @@ export namespace proto {
             vpcRequestMessage?: (proto.Message.VpcRequestMessage.$Properties|null);
             instantVideoMessage?: (proto.Message.VideoMessage.$Properties|null);
             paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
+            audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -9258,6 +9344,7 @@ export namespace proto {
           vpcRequestMessage?: proto.Message.VpcRequestMessage.$Shape|null;
           instantVideoMessage?: proto.Message.VideoMessage.$Shape|null;
           paymentDetailsMessage?: proto.Message.PaymentDetailsMessage.$Shape|null;
+          audioStickerPackMessage?: proto.Message.FutureProofMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -9504,6 +9591,7 @@ export namespace proto {
             backgroundArgb?: (number|null);
             viewOnce?: (boolean|null);
             accessibilityLabel?: (string|null);
+            caption?: (string|null);
             static create(properties: proto.Message.AudioMessage.$Shape): proto.Message.AudioMessage & proto.Message.AudioMessage.$Shape;
             static create(properties?: proto.Message.AudioMessage.$Properties): proto.Message.AudioMessage;
             static encode(m: proto.Message.AudioMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9532,6 +9620,7 @@ export namespace proto {
                 backgroundArgb?: (number|null);
                 viewOnce?: (boolean|null);
                 accessibilityLabel?: (string|null);
+                caption?: (string|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -9551,6 +9640,7 @@ export namespace proto {
               backgroundArgb?: number|null;
               viewOnce?: boolean|null;
               accessibilityLabel?: string|null;
+              caption?: string|null;
               $unknowns?: Uint8Array[];
             };
         }
@@ -10100,6 +10190,37 @@ export namespace proto {
             type $Shape = proto.Message.ChatDefaultWallpaper.$Properties;
         }
 
+        interface IChatModeFutureProof extends proto.Message.ChatModeFutureProof.$Properties {
+        }
+
+        class ChatModeFutureProof {
+            constructor(p?: proto.Message.ChatModeFutureProof.$Properties);
+            $unknowns?: Uint8Array[];
+            chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+            static create(properties: proto.Message.ChatModeFutureProof.$Shape): proto.Message.ChatModeFutureProof & proto.Message.ChatModeFutureProof.$Shape;
+            static create(properties?: proto.Message.ChatModeFutureProof.$Properties): proto.Message.ChatModeFutureProof;
+            static encode(m: proto.Message.ChatModeFutureProof.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.ChatModeFutureProof & proto.Message.ChatModeFutureProof.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.Message.ChatModeFutureProof;
+            static toObject(m: proto.Message.ChatModeFutureProof, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ChatModeFutureProof {
+            interface $Properties {
+                chatMode?: (proto.Message.ChatModeFutureProof.ChatMode|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.Message.ChatModeFutureProof.$Properties;
+
+            enum ChatMode {
+                NOTIFIED = 0,
+                READ_ONLY = 1,
+                BLOCKED = 2
+            }
+        }
+
         interface IChatSolidColorWallpaper extends proto.Message.ChatSolidColorWallpaper.$Properties {
         }
 
@@ -10338,6 +10459,35 @@ export namespace proto {
               targetMessageKey?: proto.MessageKey.$Shape|null;
               $unknowns?: Uint8Array[];
             };
+        }
+
+        interface ICompanionRecoveryKeyDistribution extends proto.Message.CompanionRecoveryKeyDistribution.$Properties {
+        }
+
+        class CompanionRecoveryKeyDistribution {
+            constructor(p?: proto.Message.CompanionRecoveryKeyDistribution.$Properties);
+            $unknowns?: Uint8Array[];
+            primaryRecoveryPubKey?: (Uint8Array|null);
+            recoveryKeyDistributionTimestamp?: (number|Long|null);
+            primaryRecoveryKemPubKey?: (Uint8Array|null);
+            static create(properties: proto.Message.CompanionRecoveryKeyDistribution.$Shape): proto.Message.CompanionRecoveryKeyDistribution & proto.Message.CompanionRecoveryKeyDistribution.$Shape;
+            static create(properties?: proto.Message.CompanionRecoveryKeyDistribution.$Properties): proto.Message.CompanionRecoveryKeyDistribution;
+            static encode(m: proto.Message.CompanionRecoveryKeyDistribution.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.CompanionRecoveryKeyDistribution & proto.Message.CompanionRecoveryKeyDistribution.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.Message.CompanionRecoveryKeyDistribution;
+            static toObject(m: proto.Message.CompanionRecoveryKeyDistribution, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace CompanionRecoveryKeyDistribution {
+            interface $Properties {
+                primaryRecoveryPubKey?: (Uint8Array|null);
+                recoveryKeyDistributionTimestamp?: (number|Long|null);
+                primaryRecoveryKemPubKey?: (Uint8Array|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.Message.CompanionRecoveryKeyDistribution.$Properties;
         }
 
         interface IConditionalRevealMessage extends proto.Message.ConditionalRevealMessage.$Properties {
@@ -14522,6 +14672,7 @@ export namespace proto {
             endTime?: (number|Long|null);
             hideParticipantName?: (boolean|null);
             allowAddOption?: (boolean|null);
+            shuffleOptions?: (boolean|null);
             static create(properties: proto.Message.PollCreationMessage.$Shape): proto.Message.PollCreationMessage & proto.Message.PollCreationMessage.$Shape;
             static create(properties?: proto.Message.PollCreationMessage.$Properties): proto.Message.PollCreationMessage;
             static encode(m: proto.Message.PollCreationMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -14545,6 +14696,7 @@ export namespace proto {
                 endTime?: (number|Long|null);
                 hideParticipantName?: (boolean|null);
                 allowAddOption?: (boolean|null);
+                shuffleOptions?: (boolean|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -14559,6 +14711,7 @@ export namespace proto {
               endTime?: number|Long|null;
               hideParticipantName?: boolean|null;
               allowAddOption?: boolean|null;
+              shuffleOptions?: boolean|null;
               $unknowns?: Uint8Array[];
             };
 
@@ -14954,6 +15107,7 @@ export namespace proto {
             groupRootKeyShare?: (proto.GroupRootKeyShare.$Properties|null);
             messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
             draftMessageSync?: (proto.DraftMessageSync.$Properties|null);
+            companionRecoveryKeyDistribution?: (proto.Message.CompanionRecoveryKeyDistribution.$Properties|null);
             static create(properties: proto.Message.ProtocolMessage.$Shape): proto.Message.ProtocolMessage & proto.Message.ProtocolMessage.$Shape;
             static create(properties?: proto.Message.ProtocolMessage.$Properties): proto.Message.ProtocolMessage;
             static encode(m: proto.Message.ProtocolMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -15005,6 +15159,7 @@ export namespace proto {
                 groupRootKeyShare?: (proto.GroupRootKeyShare.$Properties|null);
                 messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
                 draftMessageSync?: (proto.DraftMessageSync.$Properties|null);
+                companionRecoveryKeyDistribution?: (proto.Message.CompanionRecoveryKeyDistribution.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -15047,6 +15202,7 @@ export namespace proto {
               groupRootKeyShare?: proto.GroupRootKeyShare.$Shape|null;
               messageEditDisplayType?: proto.Message.ProtocolMessage.MessageEditDisplayType|null;
               draftMessageSync?: proto.DraftMessageSync.$Shape|null;
+              companionRecoveryKeyDistribution?: proto.Message.CompanionRecoveryKeyDistribution.$Shape|null;
               $unknowns?: Uint8Array[];
             };
 
@@ -15094,7 +15250,8 @@ export namespace proto {
                 GROUP_ROOT_KEY_REQUEST = 42,
                 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
                 GROUP_ROOT_KEY_SHARE = 44,
-                DRAFT_MESSAGE_SYNC = 45
+                DRAFT_MESSAGE_SYNC = 45,
+                COMPANION_RECOVERY_KEY_DISTRIBUTION = 46
             }
         }
 
@@ -15327,7 +15484,8 @@ export namespace proto {
 
             enum WelcomeTrigger {
                 CHAT_OPEN = 0,
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -15475,6 +15633,7 @@ export namespace proto {
             requestMessageKey?: (proto.MessageKey.$Properties|null);
             background?: (proto.PaymentBackground.$Properties|null);
             transactionData?: (string|null);
+            gift?: (proto.PaymentGift.$Properties|null);
             static create(properties: proto.Message.SendPaymentMessage.$Shape): proto.Message.SendPaymentMessage & proto.Message.SendPaymentMessage.$Shape;
             static create(properties?: proto.Message.SendPaymentMessage.$Properties): proto.Message.SendPaymentMessage;
             static encode(m: proto.Message.SendPaymentMessage.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -15491,6 +15650,7 @@ export namespace proto {
                 requestMessageKey?: (proto.MessageKey.$Properties|null);
                 background?: (proto.PaymentBackground.$Properties|null);
                 transactionData?: (string|null);
+                gift?: (proto.PaymentGift.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -15498,6 +15658,7 @@ export namespace proto {
               requestMessageKey?: proto.MessageKey.$Shape|null;
               background?: proto.PaymentBackground.$Shape|null;
               transactionData?: string|null;
+              gift?: proto.PaymentGift.$Shape|null;
               $unknowns?: Uint8Array[];
             };
         }
@@ -16087,6 +16248,7 @@ export namespace proto {
                 isLottie?: (boolean|null);
                 mimetype?: (string|null);
                 premium?: (number|null);
+                audio?: (proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null);
                 static create(properties: proto.Message.StickerPackMessage.Sticker.$Shape): proto.Message.StickerPackMessage.Sticker & proto.Message.StickerPackMessage.Sticker.$Shape;
                 static create(properties?: proto.Message.StickerPackMessage.Sticker.$Properties): proto.Message.StickerPackMessage.Sticker;
                 static encode(m: proto.Message.StickerPackMessage.Sticker.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -16106,9 +16268,41 @@ export namespace proto {
                     isLottie?: (boolean|null);
                     mimetype?: (string|null);
                     premium?: (number|null);
+                    audio?: (proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null);
                     $unknowns?: Uint8Array[];
                 }
                 type $Shape = proto.Message.StickerPackMessage.Sticker.$Properties;
+
+                interface IAudio extends proto.Message.StickerPackMessage.Sticker.Audio.$Properties {
+                }
+
+                class Audio {
+                    constructor(p?: proto.Message.StickerPackMessage.Sticker.Audio.$Properties);
+                    $unknowns?: Uint8Array[];
+                    fileName?: (string|null);
+                    fileSha256?: (Uint8Array|null);
+                    mimetype?: (string|null);
+                    waveform?: (Uint8Array|null);
+                    static create(properties: proto.Message.StickerPackMessage.Sticker.Audio.$Shape): proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                    static create(properties?: proto.Message.StickerPackMessage.Sticker.Audio.$Properties): proto.Message.StickerPackMessage.Sticker.Audio;
+                    static encode(m: proto.Message.StickerPackMessage.Sticker.Audio.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                    static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                    static fromObject(d: { [k: string]: any }): proto.Message.StickerPackMessage.Sticker.Audio;
+                    static toObject(m: proto.Message.StickerPackMessage.Sticker.Audio, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                    toJSON(): { [k: string]: any };
+                    static getTypeUrl(prefix?: string): string;
+                }
+
+                namespace Audio {
+                    interface $Properties {
+                        fileName?: (string|null);
+                        fileSha256?: (Uint8Array|null);
+                        mimetype?: (string|null);
+                        waveform?: (Uint8Array|null);
+                        $unknowns?: Uint8Array[];
+                    }
+                    type $Shape = proto.Message.StickerPackMessage.Sticker.Audio.$Properties;
+                }
             }
 
             enum StickerPackOrigin {
@@ -16712,7 +16906,8 @@ export namespace proto {
             AV1_VIDEO_DUAL_UPLOAD = 21,
             STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
-            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
         }
     }
 
@@ -16743,6 +16938,7 @@ export namespace proto {
         associatedPrimaryIdentityKey?: (Uint8Array|null);
         teeContextAnchorMessageId?: (string|null);
         acp2Setting?: (proto.ACP2Setting.$Properties|null);
+        chatModeFutureProof?: (proto.Message.ChatModeFutureProof.$Properties|null);
         static create(properties: proto.MessageContextInfo.$Shape): proto.MessageContextInfo & proto.MessageContextInfo.$Shape;
         static create(properties?: proto.MessageContextInfo.$Properties): proto.MessageContextInfo;
         static encode(m: proto.MessageContextInfo.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -16776,6 +16972,7 @@ export namespace proto {
             associatedPrimaryIdentityKey?: (Uint8Array|null);
             teeContextAnchorMessageId?: (string|null);
             acp2Setting?: (proto.ACP2Setting.$Properties|null);
+            chatModeFutureProof?: (proto.Message.ChatModeFutureProof.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.MessageContextInfo.$Properties;
@@ -16944,6 +17141,8 @@ export namespace proto {
         sharableEventInviteLocationName?: (string|null);
         sharableEventInviteCoverImageHandle?: (string|null);
         sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
+        reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+        pollShuffleOptions?: (boolean|null);
         static create(properties: proto.MsgOpaqueData.$Shape): proto.MsgOpaqueData & proto.MsgOpaqueData.$Shape;
         static create(properties?: proto.MsgOpaqueData.$Properties): proto.MsgOpaqueData;
         static encode(m: proto.MsgOpaqueData.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -17019,6 +17218,8 @@ export namespace proto {
             sharableEventInviteLocationName?: (string|null);
             sharableEventInviteCoverImageHandle?: (string|null);
             sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
+            reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+            pollShuffleOptions?: (boolean|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.MsgOpaqueData.$Properties;
@@ -17200,6 +17401,7 @@ export namespace proto {
             addOptionMsgKey?: (string|null);
             localId?: (number|null);
             addOptionMsgT?: (number|null);
+            authoredIndex?: (number|null);
             static create(properties: proto.MsgOpaqueData.PollOption.$Shape): proto.MsgOpaqueData.PollOption & proto.MsgOpaqueData.PollOption.$Shape;
             static create(properties?: proto.MsgOpaqueData.PollOption.$Properties): proto.MsgOpaqueData.PollOption;
             static encode(m: proto.MsgOpaqueData.PollOption.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -17217,6 +17419,7 @@ export namespace proto {
                 addOptionMsgKey?: (string|null);
                 localId?: (number|null);
                 addOptionMsgT?: (number|null);
+                authoredIndex?: (number|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.MsgOpaqueData.PollOption.$Properties;
@@ -17277,6 +17480,33 @@ export namespace proto {
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.MsgOpaqueData.PollVotesSnapshot.$Properties;
+        }
+
+        interface IReportingTokenContentInfo extends proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties {
+        }
+
+        class ReportingTokenContentInfo {
+            constructor(p?: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties);
+            $unknowns?: Uint8Array[];
+            content?: (Uint8Array|null);
+            version?: (number|null);
+            static create(properties: proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape): proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape;
+            static create(properties?: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties): proto.MsgOpaqueData.ReportingTokenContentInfo;
+            static encode(m: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.MsgOpaqueData.ReportingTokenContentInfo;
+            static toObject(m: proto.MsgOpaqueData.ReportingTokenContentInfo, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ReportingTokenContentInfo {
+            interface $Properties {
+                content?: (Uint8Array|null);
+                version?: (number|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties;
         }
     }
 
@@ -17843,6 +18073,46 @@ export namespace proto {
         enum Type {
             UNKNOWN = 0,
             DEFAULT = 1
+        }
+    }
+
+    interface IPaymentGift extends proto.PaymentGift.$Properties {
+    }
+
+    class PaymentGift {
+        constructor(p?: proto.PaymentGift.$Properties);
+        $unknowns?: Uint8Array[];
+        version?: (number|null);
+        look?: (string|null);
+        design?: (number|null);
+        seed?: (number|Long|null);
+        occasion?: (proto.PaymentGift.Occasion|null);
+        static create(properties: proto.PaymentGift.$Shape): proto.PaymentGift & proto.PaymentGift.$Shape;
+        static create(properties?: proto.PaymentGift.$Properties): proto.PaymentGift;
+        static encode(m: proto.PaymentGift.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.PaymentGift & proto.PaymentGift.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.PaymentGift;
+        static toObject(m: proto.PaymentGift, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PaymentGift {
+        interface $Properties {
+            version?: (number|null);
+            look?: (string|null);
+            design?: (number|null);
+            seed?: (number|Long|null);
+            occasion?: (proto.PaymentGift.Occasion|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.PaymentGift.$Properties;
+
+        enum Occasion {
+            UNKNOWN = 0,
+            BIRTHDAY = 1,
+            NEW_YEAR = 2,
+            CHRISTMAS = 3
         }
     }
 
@@ -19445,7 +19715,8 @@ export namespace proto {
                 UNKNOWN = 0,
                 RAY_BAN_META_GLASSES = 1,
                 OAKLEY_META_GLASSES = 2,
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+                META_GLASSES = 4
             }
         }
 
@@ -19524,6 +19795,8 @@ export namespace proto {
             templateId?: (string|null);
             templateName?: (string|null);
             thumbnailUrl?: (string|null);
+            isAiGenerated?: (boolean|null);
+            categoryId?: (string|null);
             static create(properties: proto.StatusAttribution.StatusTemplate.$Shape): proto.StatusAttribution.StatusTemplate & proto.StatusAttribution.StatusTemplate.$Shape;
             static create(properties?: proto.StatusAttribution.StatusTemplate.$Properties): proto.StatusAttribution.StatusTemplate;
             static encode(m: proto.StatusAttribution.StatusTemplate.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -19539,6 +19812,8 @@ export namespace proto {
                 templateId?: (string|null);
                 templateName?: (string|null);
                 thumbnailUrl?: (string|null);
+                isAiGenerated?: (boolean|null);
+                categoryId?: (string|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.StatusAttribution.StatusTemplate.$Properties;
@@ -19655,6 +19930,49 @@ export namespace proto {
         }
     }
 
+    interface IStickerAudio extends proto.StickerAudio.$Properties {
+    }
+
+    class StickerAudio {
+        constructor(p?: proto.StickerAudio.$Properties);
+        $unknowns?: Uint8Array[];
+        url?: (string|null);
+        mimetype?: (string|null);
+        fileSha256?: (Uint8Array|null);
+        fileLength?: (number|Long|null);
+        seconds?: (number|null);
+        mediaKey?: (Uint8Array|null);
+        fileEncSha256?: (Uint8Array|null);
+        directPath?: (string|null);
+        mediaKeyTimestamp?: (number|Long|null);
+        waveform?: (Uint8Array|null);
+        static create(properties: proto.StickerAudio.$Shape): proto.StickerAudio & proto.StickerAudio.$Shape;
+        static create(properties?: proto.StickerAudio.$Properties): proto.StickerAudio;
+        static encode(m: proto.StickerAudio.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.StickerAudio & proto.StickerAudio.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.StickerAudio;
+        static toObject(m: proto.StickerAudio, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace StickerAudio {
+        interface $Properties {
+            url?: (string|null);
+            mimetype?: (string|null);
+            fileSha256?: (Uint8Array|null);
+            fileLength?: (number|Long|null);
+            seconds?: (number|null);
+            mediaKey?: (Uint8Array|null);
+            fileEncSha256?: (Uint8Array|null);
+            directPath?: (string|null);
+            mediaKeyTimestamp?: (number|Long|null);
+            waveform?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.StickerAudio.$Properties;
+    }
+
     interface IStickerMetadata extends proto.StickerMetadata.$Properties {
     }
 
@@ -19675,6 +19993,7 @@ export namespace proto {
         isLottie?: (boolean|null);
         imageHash?: (string|null);
         isAvatarSticker?: (boolean|null);
+        audio?: (proto.StickerAudio.$Properties|null);
         static create(properties: proto.StickerMetadata.$Shape): proto.StickerMetadata & proto.StickerMetadata.$Shape;
         static create(properties?: proto.StickerMetadata.$Properties): proto.StickerMetadata;
         static encode(m: proto.StickerMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -19701,6 +20020,7 @@ export namespace proto {
             isLottie?: (boolean|null);
             imageHash?: (string|null);
             isAvatarSticker?: (boolean|null);
+            audio?: (proto.StickerAudio.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.StickerMetadata.$Properties;
@@ -22610,6 +22930,7 @@ export namespace proto {
             isLottie?: (boolean|null);
             imageHash?: (string|null);
             isAvatarSticker?: (boolean|null);
+            audio?: (proto.StickerAudio.$Properties|null);
             static create(properties: proto.SyncActionValue.StickerAction.$Shape): proto.SyncActionValue.StickerAction & proto.SyncActionValue.StickerAction.$Shape;
             static create(properties?: proto.SyncActionValue.StickerAction.$Properties): proto.SyncActionValue.StickerAction;
             static encode(m: proto.SyncActionValue.StickerAction.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -22635,6 +22956,7 @@ export namespace proto {
                 isLottie?: (boolean|null);
                 imageHash?: (string|null);
                 isAvatarSticker?: (boolean|null);
+                audio?: (proto.StickerAudio.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.SyncActionValue.StickerAction.$Properties;
@@ -22904,6 +23226,7 @@ export namespace proto {
             constructor(p?: proto.SyncActionValue.UnarchiveChatsSetting.$Properties);
             $unknowns?: Uint8Array[];
             unarchiveChats?: (boolean|null);
+            unarchiveChannels?: (boolean|null);
             static create(properties: proto.SyncActionValue.UnarchiveChatsSetting.$Shape): proto.SyncActionValue.UnarchiveChatsSetting & proto.SyncActionValue.UnarchiveChatsSetting.$Shape;
             static create(properties?: proto.SyncActionValue.UnarchiveChatsSetting.$Properties): proto.SyncActionValue.UnarchiveChatsSetting;
             static encode(m: proto.SyncActionValue.UnarchiveChatsSetting.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -22917,6 +23240,7 @@ export namespace proto {
         namespace UnarchiveChatsSetting {
             interface $Properties {
                 unarchiveChats?: (boolean|null);
+                unarchiveChannels?: (boolean|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.SyncActionValue.UnarchiveChatsSetting.$Properties;
@@ -24474,7 +24798,8 @@ export namespace proto {
             POLL_OPTIONS_REMOVED = 290,
             POLL_ADDED_OPTION_REMOVED = 291,
             POLL_OPTION_ADDED = 292,
-            GROUP_CUSTOM_REACTIONS = 293
+            GROUP_CUSTOM_REACTIONS = 293,
+            SCHEDULED_MESSAGE_DELETED = 294
         }
     }
 
