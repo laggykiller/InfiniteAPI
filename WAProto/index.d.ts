@@ -4889,6 +4889,7 @@ export namespace proto {
         publicKey?: (Uint8Array|null);
         deviceType?: (proto.DeviceProps.PlatformType|null);
         ref?: (string|null);
+        offeredSuite?: (proto.ShortcakeSuite|null);
         static create(properties: proto.CompanionEphemeralIdentity.$Shape): proto.CompanionEphemeralIdentity & proto.CompanionEphemeralIdentity.$Shape;
         static create(properties?: proto.CompanionEphemeralIdentity.$Properties): proto.CompanionEphemeralIdentity;
         static encode(m: proto.CompanionEphemeralIdentity.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -4904,6 +4905,7 @@ export namespace proto {
             publicKey?: (Uint8Array|null);
             deviceType?: (proto.DeviceProps.PlatformType|null);
             ref?: (string|null);
+            offeredSuite?: (proto.ShortcakeSuite|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.CompanionEphemeralIdentity.$Properties;
@@ -9941,6 +9943,7 @@ export namespace proto {
             messageContextInfo?: (proto.MessageContextInfo.$Properties|null);
             callEntryPoint?: (number|null);
             callReason?: (string|null);
+            reasonForCalling?: (proto.Message.Call.ReasonForCalling.$Properties|null);
             static create(properties: proto.Message.Call.$Shape): proto.Message.Call & proto.Message.Call.$Shape;
             static create(properties?: proto.Message.Call.$Properties): proto.Message.Call;
             static encode(m: proto.Message.Call.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -9965,6 +9968,7 @@ export namespace proto {
                 messageContextInfo?: (proto.MessageContextInfo.$Properties|null);
                 callEntryPoint?: (number|null);
                 callReason?: (string|null);
+                reasonForCalling?: (proto.Message.Call.ReasonForCalling.$Properties|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = {
@@ -9980,8 +9984,38 @@ export namespace proto {
               messageContextInfo?: proto.MessageContextInfo.$Shape|null;
               callEntryPoint?: number|null;
               callReason?: string|null;
+              reasonForCalling?: proto.Message.Call.ReasonForCalling.$Shape|null;
               $unknowns?: Uint8Array[];
             };
+
+            interface IReasonForCalling extends proto.Message.Call.ReasonForCalling.$Properties {
+            }
+
+            class ReasonForCalling {
+                constructor(p?: proto.Message.Call.ReasonForCalling.$Properties);
+                $unknowns?: Uint8Array[];
+                callId?: (string|null);
+                revision?: (number|null);
+                reason?: (string|null);
+                static create(properties: proto.Message.Call.ReasonForCalling.$Shape): proto.Message.Call.ReasonForCalling & proto.Message.Call.ReasonForCalling.$Shape;
+                static create(properties?: proto.Message.Call.ReasonForCalling.$Properties): proto.Message.Call.ReasonForCalling;
+                static encode(m: proto.Message.Call.ReasonForCalling.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+                static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.Call.ReasonForCalling & proto.Message.Call.ReasonForCalling.$Shape;
+                static fromObject(d: { [k: string]: any }): proto.Message.Call.ReasonForCalling;
+                static toObject(m: proto.Message.Call.ReasonForCalling, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                toJSON(): { [k: string]: any };
+                static getTypeUrl(prefix?: string): string;
+            }
+
+            namespace ReasonForCalling {
+                interface $Properties {
+                    callId?: (string|null);
+                    revision?: (number|null);
+                    reason?: (string|null);
+                    $unknowns?: Uint8Array[];
+                }
+                type $Shape = proto.Message.Call.ReasonForCalling.$Properties;
+            }
         }
 
         interface ICallLogMessage extends proto.Message.CallLogMessage.$Properties {
@@ -18685,6 +18719,8 @@ export namespace proto {
         $unknowns?: Uint8Array[];
         publicKey?: (Uint8Array|null);
         nonce?: (Uint8Array|null);
+        selectedSuite?: (proto.ShortcakeSuite|null);
+        handoffSkip?: (boolean|null);
         static create(properties: proto.PrimaryEphemeralIdentity.$Shape): proto.PrimaryEphemeralIdentity & proto.PrimaryEphemeralIdentity.$Shape;
         static create(properties?: proto.PrimaryEphemeralIdentity.$Properties): proto.PrimaryEphemeralIdentity;
         static encode(m: proto.PrimaryEphemeralIdentity.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -18699,9 +18735,38 @@ export namespace proto {
         interface $Properties {
             publicKey?: (Uint8Array|null);
             nonce?: (Uint8Array|null);
+            selectedSuite?: (proto.ShortcakeSuite|null);
+            handoffSkip?: (boolean|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.PrimaryEphemeralIdentity.$Properties;
+    }
+
+    interface IPrimaryPayload extends proto.PrimaryPayload.$Properties {
+    }
+
+    class PrimaryPayload {
+        constructor(p?: proto.PrimaryPayload.$Properties);
+        $unknowns?: Uint8Array[];
+        primaryEphemeralIdentity?: (Uint8Array|null);
+        shortcakeMessage2?: (Uint8Array|null);
+        static create(properties: proto.PrimaryPayload.$Shape): proto.PrimaryPayload & proto.PrimaryPayload.$Shape;
+        static create(properties?: proto.PrimaryPayload.$Properties): proto.PrimaryPayload;
+        static encode(m: proto.PrimaryPayload.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+        static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.PrimaryPayload & proto.PrimaryPayload.$Shape;
+        static fromObject(d: { [k: string]: any }): proto.PrimaryPayload;
+        static toObject(m: proto.PrimaryPayload, o?: $protobuf.IConversionOptions): { [k: string]: any };
+        toJSON(): { [k: string]: any };
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PrimaryPayload {
+        interface $Properties {
+            primaryEphemeralIdentity?: (Uint8Array|null);
+            shortcakeMessage2?: (Uint8Array|null);
+            $unknowns?: Uint8Array[];
+        }
+        type $Shape = proto.PrimaryPayload.$Properties;
     }
 
     enum PrivacySystemMessage {
@@ -18764,6 +18829,7 @@ export namespace proto {
         $unknowns?: Uint8Array[];
         companionEphemeralIdentity?: (Uint8Array|null);
         commitment?: (proto.CompanionCommitment.$Properties|null);
+        shortcakeMessage1?: (Uint8Array|null);
         static create(properties: proto.ProloguePayload.$Shape): proto.ProloguePayload & proto.ProloguePayload.$Shape;
         static create(properties?: proto.ProloguePayload.$Properties): proto.ProloguePayload;
         static encode(m: proto.ProloguePayload.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -18778,6 +18844,7 @@ export namespace proto {
         interface $Properties {
             companionEphemeralIdentity?: (Uint8Array|null);
             commitment?: (proto.CompanionCommitment.$Properties|null);
+            shortcakeMessage1?: (Uint8Array|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = proto.ProloguePayload.$Properties;
@@ -19444,6 +19511,10 @@ export namespace proto {
     enum SessionTransparencyType {
         UNKNOWN_TYPE = 0,
         NY_AI_SAFETY_DISCLAIMER = 1
+    }
+
+    enum ShortcakeSuite {
+        XWING = 1
     }
 
     interface ISignalMessage extends proto.SignalMessage.$Properties {
@@ -20897,7 +20968,7 @@ export namespace proto {
 
             enum BusinessFolderChatPreference {
                 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
-                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
             }
