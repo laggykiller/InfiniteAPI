@@ -441,9 +441,9 @@ export const prepareStickerPackMessage = async (
 	// SECURITY FIX #4: Validate actual valid stickers (not undefined/null)
 	const validStickers = stickers.filter((s): s is NonNullable<typeof s> => s !== null && s !== undefined)
 
-	if (validStickers.length < 3 || validStickers.length > 30) {
+	if (validStickers.length > 30) {
 		throw new Boom(
-			`Sticker pack must contain between 3 and 30 valid stickers per WhatsApp official spec. ` +
+			`Sticker pack must contain 30 or less valid stickers per WhatsApp official spec. ` +
 				`Provided: ${validStickers.length} valid stickers ` +
 				`(${stickers.length} total, ${stickers.length - validStickers.length} invalid/undefined)`,
 			{ statusCode: 400 }
