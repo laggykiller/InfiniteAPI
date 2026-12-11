@@ -603,6 +603,14 @@ export const prepareStickerPackMessage = async (
 				const extension = isLottie ? 'was' : 'webp'
 				const fileName = `${sha256Hash}.${extension}`
 
+				let audioBuffer: Buffer | undefined = undefined
+				let audioFileName: string | undefined = undefined
+				if (sticker.audio) {
+					const audioBuffer = await mediaToBuffer(sticker.audio, `audio ${i + 1}`)
+					const audioSha256Hash = generateSha256Hash(audioBuffer)
+					audioFileName = `${audioSha256Hash}.ogg`
+				}
+
 				logger?.trace(
 					{ index: i, fileName, sizeKB: finalSizeKB.toFixed(2), isAnimated, isLottie },
 					'Sticker processed successfully'
@@ -614,7 +622,9 @@ export const prepareStickerPackMessage = async (
 					isAnimated,
 					isLottie,
 					emojis: sticker.emojis || [],
-					accessibilityLabel: sticker.accessibilityLabel
+					accessibilityLabel: sticker.accessibilityLabel,
+					audioFileName: audioFileName,
+					audioBuffer: audioBuffer,
 				}
 			} catch (error) {
 				// SECURITY FIX #8: Wrap errors with sticker context
@@ -631,7 +641,7 @@ export const prepareStickerPackMessage = async (
 	for (const result of processedStickers) {
 		if (!result) continue
 
-		const { fileName, webpBuffer, isAnimated, isLottie, emojis, accessibilityLabel } = result
+		const { fileName, webpBuffer, isAnimated, isLottie, emojis, accessibilityLabel, audioFileName, audioBuffer } = result
 
 		// SECURITY FIX #7: Check if this hash already exists (duplicate sticker)
 		const existingMetadata = metadataByHash.get(fileName)
@@ -657,6 +667,9 @@ export const prepareStickerPackMessage = async (
 		} else {
 			// New sticker - add to ZIP and create metadata
 			stickerData[fileName] = [new Uint8Array(webpBuffer), { level: 0 as 0 }]
+			if (audioFileName && audioBuffer) {
+				stickerData[audioFileName] = [new Uint8Array(audioBuffer), { level: 0 as 0 }]
+			}
 
 			// WABA: mimetype é 'application/was' para Lottie, 'image/webp' para WebP
 			const metadata: proto.Message.StickerPackMessage.ISticker = {
@@ -665,9 +678,11 @@ export const prepareStickerPackMessage = async (
 				emojis,
 				accessibilityLabel,
 				isLottie,
-				mimetype: isLottie ? 'application/was' : 'image/webp'
+				mimetype: isLottie ? 'application/was' : 'image/webp',
+				audio: audioFileName && audioBuffer
+				? { fileName: audioFileName, mimetype: 'audio/ogg; codecs=opus' }
+				: undefined,
 			}
-
 			metadataByHash.set(fileName, metadata)
 			stickerMetadata.push(metadata)
 		}

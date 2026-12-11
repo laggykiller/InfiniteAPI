@@ -64,6 +64,8 @@ export type Sticker = {
 	accessibilityLabel?: string
 	/** Force Lottie format detection (auto-detected if omitted) */
 	isLottie?: boolean
+	/** Sticker audio */
+	audio?: WAMediaUpload
 }
 
 /**
