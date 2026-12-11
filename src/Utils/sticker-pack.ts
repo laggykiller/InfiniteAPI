@@ -785,17 +785,21 @@ export const prepareStickerPackMessage = async (
 		logger?.trace('Generating thumbnail (252x252 JPEG)')
 		const lib = await getImageProcessingLibrary()
 
-		if (!lib?.sharp) {
-			throw new Boom('Sharp library is required for thumbnail generation. Install with: yarn add sharp', {
-				statusCode: 400
-			})
+		if (lib?.sharp) {
+			thumbnailBuffer = await lib.sharp
+				.default(coverBuffer)
+				.resize(252, 252, { fit: 'cover', position: 'center' })
+				.jpeg({ quality: 85 })
+				.toBuffer()
 		}
-
-		thumbnailBuffer = await lib.sharp
-			.default(coverBuffer)
-			.resize(252, 252, { fit: 'cover', position: 'center' })
-			.jpeg({ quality: 85 })
-			.toBuffer()
+		else if (lib?.jimp) {
+			thumbnailBuffer = await (await lib.jimp.Jimp.read(coverBuffer))
+				.cover({ w: 252, h: 252 })
+				.getBuffer("image/jpeg", { quality: 85 });
+		}
+		else {
+			throw new Boom("No image processing library available", { statusCode: 400 });
+		}
 
 		logger?.trace({ thumbnailSizeKB: (thumbnailBuffer.length / 1024).toFixed(2) }, 'Thumbnail generated')
 	} catch (error) {
