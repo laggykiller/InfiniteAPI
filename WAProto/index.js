@@ -28819,6 +28819,18 @@ export const proto = $root.proto = (() => {
                 case 41:
                     m.platform = 41;
                     break;
+                case "WAIL_ALEXA":
+                case 42:
+                    m.platform = 42;
+                    break;
+                case "WAIL_WAI":
+                case 43:
+                    m.platform = 43;
+                    break;
+                case "WAIL_WINDOWS":
+                case 44:
+                    m.platform = 44;
+                    break;
                 default:
                     if (typeof d.platform === "number" && (d.platform | 0) === d.platform)
                         m.platform = d.platform;
@@ -29304,6 +29316,9 @@ export const proto = $root.proto = (() => {
                 values[valuesById[39] = "WORK_ANDROID"] = 39;
                 values[valuesById[40] = "WORK_IOS"] = 40;
                 values[valuesById[41] = "AUTOMOTIVE"] = 41;
+                values[valuesById[42] = "WAIL_ALEXA"] = 42;
+                values[valuesById[43] = "WAIL_WAI"] = 43;
+                values[valuesById[44] = "WAIL_WINDOWS"] = 44;
                 return values;
             })();
 
@@ -98691,6 +98706,7 @@ export const proto = $root.proto = (() => {
             RequestWelcomeMessageMetadata.prototype.localChatState = null;
             RequestWelcomeMessageMetadata.prototype.welcomeTrigger = null;
             RequestWelcomeMessageMetadata.prototype.botAgentMetadata = null;
+            RequestWelcomeMessageMetadata.prototype.activationVariant = null;
 
             let $oneOfFields;
 
@@ -98712,6 +98728,12 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(RequestWelcomeMessageMetadata.prototype, "_activationVariant", {
+                get: $util.oneOfGetter($oneOfFields = ["activationVariant"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             RequestWelcomeMessageMetadata.create = function(properties) {
                 return new RequestWelcomeMessageMetadata(properties);
             };
@@ -98729,6 +98751,8 @@ export const proto = $root.proto = (() => {
                     w.uint32(16).int32(m.welcomeTrigger);
                 if (m.botAgentMetadata != null && $Object.hasOwnProperty.call(m, "botAgentMetadata"))
                     $root.proto.BotAgentMetadata.encode(m.botAgentMetadata, w.uint32(26).fork(), q + 1).ldelim();
+                if (m.activationVariant != null && $Object.hasOwnProperty.call(m, "activationVariant"))
+                    w.uint32(32).uint32(m.activationVariant);
                 if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                     for (var i = 0; i < m.$unknowns.length; ++i)
                         w.raw(m.$unknowns[i]);
@@ -98781,6 +98805,13 @@ export const proto = $root.proto = (() => {
                                 break;
                             m.botAgentMetadata = $root.proto.BotAgentMetadata.decode(r, r.size(), $undefined, q + 1, m.botAgentMetadata);
                             m._botAgentMetadata = "botAgentMetadata";
+                            continue;
+                        }
+                    case 4: {
+                            if (u !== 0)
+                                break;
+                            m.activationVariant = r.uint32();
+                            m._activationVariant = "activationVariant";
                             continue;
                         }
                     }
@@ -98845,6 +98876,9 @@ export const proto = $root.proto = (() => {
                         throw $TypeError(".proto.Message.RequestWelcomeMessageMetadata.botAgentMetadata: object expected");
                     m.botAgentMetadata = $root.proto.BotAgentMetadata.fromObject(d.botAgentMetadata, q + 1);
                 }
+                if (d.activationVariant != null) {
+                    m.activationVariant = d.activationVariant >>> 0;
+                }
                 return m;
             };
 
@@ -98864,6 +98898,9 @@ export const proto = $root.proto = (() => {
                 }
                 if (m.botAgentMetadata != null && $Object.hasOwnProperty.call(m, "botAgentMetadata")) {
                     d.botAgentMetadata = $root.proto.BotAgentMetadata.toObject(m.botAgentMetadata, o, q + 1);
+                }
+                if (m.activationVariant != null && $Object.hasOwnProperty.call(m, "activationVariant")) {
+                    d.activationVariant = m.activationVariant;
                 }
                 return d;
             };
@@ -112813,6 +112850,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
+        values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -128866,6 +128904,7 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.sharedDeviceSecretAction = null;
         SyncActionValue.prototype.hatchCvmSecretAction = null;
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
+        SyncActionValue.prototype.teeClusterAssignmentAction = null;
 
         let $oneOfFields;
 
@@ -129427,6 +129466,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_teeClusterAssignmentAction", {
+            get: $util.oneOfGetter($oneOfFields = ["teeClusterAssignmentAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         SyncActionValue.create = function(properties) {
             return new SyncActionValue(properties);
         };
@@ -129624,6 +129669,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.HatchCVMSecretAction.encode(m.hatchCvmSecretAction, w.uint32(810).fork(), q + 1).ldelim();
             if (m.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "businessFolderChatPreferenceAction"))
                 $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(m.businessFolderChatPreferenceAction, w.uint32(818).fork(), q + 1).ldelim();
+            if (m.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(m, "teeClusterAssignmentAction"))
+                $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(m.teeClusterAssignmentAction, w.uint32(826).fork(), q + 1).ldelim();
             if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
                 for (var i = 0; i < m.$unknowns.length; ++i)
                     w.raw(m.$unknowns[i]);
@@ -130308,6 +130355,13 @@ export const proto = $root.proto = (() => {
                         m._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
                         continue;
                     }
+                case 103: {
+                        if (u !== 2)
+                            break;
+                        m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.decode(r, r.size(), $undefined, q + 1, m.teeClusterAssignmentAction);
+                        m._teeClusterAssignmentAction = "teeClusterAssignmentAction";
+                        continue;
+                    }
                 }
                 r.skipType(u, q, t);
                 if (!r.discardUnknown) {
@@ -130805,6 +130859,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.SyncActionValue.businessFolderChatPreferenceAction: object expected");
                 m.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(d.businessFolderChatPreferenceAction, q + 1);
             }
+            if (d.teeClusterAssignmentAction != null) {
+                if (!$util.isObject(d.teeClusterAssignmentAction))
+                    throw $TypeError(".proto.SyncActionValue.teeClusterAssignmentAction: object expected");
+                m.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.fromObject(d.teeClusterAssignmentAction, q + 1);
+            }
             return m;
         };
 
@@ -131099,6 +131158,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(m, "businessFolderChatPreferenceAction")) {
                 d.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(m.businessFolderChatPreferenceAction, o, q + 1);
+            }
+            if (m.teeClusterAssignmentAction != null && $Object.hasOwnProperty.call(m, "teeClusterAssignmentAction")) {
+                d.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(m.teeClusterAssignmentAction, o, q + 1);
             }
             return d;
         };
@@ -147855,6 +147917,188 @@ export const proto = $root.proto = (() => {
             };
 
             return SyncActionMessageRange;
+        })();
+
+        SyncActionValue.TeeClusterAssignmentAction = (function() {
+
+            const TeeClusterAssignmentAction = function (p) {
+                if (p)
+                    for (var ks = $Object.keys(p), i = 0; i < ks.length; ++i)
+                        if (p[ks[i]] != null && ks[i] !== "__proto__")
+                            this[ks[i]] = p[ks[i]];
+            };
+
+            TeeClusterAssignmentAction.prototype.clusterId = null;
+            TeeClusterAssignmentAction.prototype.membershipPublicKey = null;
+            TeeClusterAssignmentAction.prototype.tier = null;
+
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_clusterId", {
+                get: $util.oneOfGetter($oneOfFields = ["clusterId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_membershipPublicKey", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipPublicKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(TeeClusterAssignmentAction.prototype, "_tier", {
+                get: $util.oneOfGetter($oneOfFields = ["tier"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            TeeClusterAssignmentAction.create = function(properties) {
+                return new TeeClusterAssignmentAction(properties);
+            };
+
+            TeeClusterAssignmentAction.encode = function (m, w, q) {
+                if (!w)
+                    w = $Writer.create();
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (m.clusterId != null && $Object.hasOwnProperty.call(m, "clusterId"))
+                    w.uint32(10).bytes(m.clusterId);
+                if (m.membershipPublicKey != null && $Object.hasOwnProperty.call(m, "membershipPublicKey"))
+                    w.uint32(18).bytes(m.membershipPublicKey);
+                if (m.tier != null && $Object.hasOwnProperty.call(m, "tier"))
+                    w.uint32(26).string(m.tier);
+                if (m.$unknowns != null && $Object.hasOwnProperty.call(m, "$unknowns"))
+                    for (var i = 0; i < m.$unknowns.length; ++i)
+                        w.raw(m.$unknowns[i]);
+                return w;
+            };
+
+            TeeClusterAssignmentAction.decode = function (r, l, z, q, g) {
+                if (!(r instanceof $Reader))
+                    r = $Reader.create(r);
+                if (q === $undefined)
+                    q = 0;
+                if (q > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var c, m;
+                if (l === $undefined)
+                    c = r.len;
+                else {
+                    c = r.pos + l;
+                    if (c > r.len)
+                        throw $RangeError("index out of range");
+                    l = r.len;
+                    r.len = c;
+                }
+                m = g || new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                while (r.pos < c) {
+                    var s = r.pos;
+                    var t = r.tag();
+                    if (t === z) {
+                        z = $undefined;
+                        break;
+                    }
+                    var u = t & 7;
+                    switch (t >>>= 3) {
+                    case 1: {
+                            if (u !== 2)
+                                break;
+                            m.clusterId = r.bytes();
+                            m._clusterId = "clusterId";
+                            continue;
+                        }
+                    case 2: {
+                            if (u !== 2)
+                                break;
+                            m.membershipPublicKey = r.bytes();
+                            m._membershipPublicKey = "membershipPublicKey";
+                            continue;
+                        }
+                    case 3: {
+                            if (u !== 2)
+                                break;
+                            m.tier = r.stringVerify();
+                            m._tier = "tier";
+                            continue;
+                        }
+                    }
+                    r.skipType(u, q, t);
+                    if (!r.discardUnknown) {
+                        $util.makeProp(m, "$unknowns", false);
+                        (m.$unknowns || (m.$unknowns = [])).push(r.raw(s, r.pos));
+                    }
+                }
+                if (l !== $undefined) {
+                    if (r.pos !== c)
+                        throw $RangeError("index out of range");
+                    r.len = l;
+                }
+                if (z !== $undefined)
+                    throw $Error("missing end group");
+                return m;
+            };
+
+            TeeClusterAssignmentAction.fromObject = function (d, q) {
+                if (d instanceof $root.proto.SyncActionValue.TeeClusterAssignmentAction)
+                    return d;
+                if (!$util.isObject(d))
+                    throw $TypeError(".proto.SyncActionValue.TeeClusterAssignmentAction: object expected");
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var m = new $root.proto.SyncActionValue.TeeClusterAssignmentAction();
+                if (d.clusterId != null) {
+                    if (typeof d.clusterId === "string")
+                        $util.base64.decode(d.clusterId, m.clusterId = $util.newBuffer($util.base64.length(d.clusterId)), 0);
+                    else if (d.clusterId.length >= 0)
+                        m.clusterId = d.clusterId;
+                }
+                if (d.membershipPublicKey != null) {
+                    if (typeof d.membershipPublicKey === "string")
+                        $util.base64.decode(d.membershipPublicKey, m.membershipPublicKey = $util.newBuffer($util.base64.length(d.membershipPublicKey)), 0);
+                    else if (d.membershipPublicKey.length >= 0)
+                        m.membershipPublicKey = d.membershipPublicKey;
+                }
+                if (d.tier != null) {
+                    m.tier = $String(d.tier);
+                }
+                return m;
+            };
+
+            TeeClusterAssignmentAction.toObject = function (m, o, q) {
+                if (!o)
+                    o = {};
+                if (q === $undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                var d = {};
+                if (m.clusterId != null && $Object.hasOwnProperty.call(m, "clusterId")) {
+                    d.clusterId = o.bytes === $String ? $util.base64.encode(m.clusterId, 0, m.clusterId.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.clusterId) : m.clusterId;
+                }
+                if (m.membershipPublicKey != null && $Object.hasOwnProperty.call(m, "membershipPublicKey")) {
+                    d.membershipPublicKey = o.bytes === $String ? $util.base64.encode(m.membershipPublicKey, 0, m.membershipPublicKey.length) : o.bytes === $Array ? $Array.prototype.slice.call(m.membershipPublicKey) : m.membershipPublicKey;
+                }
+                if (m.tier != null && $Object.hasOwnProperty.call(m, "tier")) {
+                    d.tier = m.tier;
+                }
+                return d;
+            };
+
+            TeeClusterAssignmentAction.prototype.toJSON = function() {
+                return TeeClusterAssignmentAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            TeeClusterAssignmentAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.SyncActionValue.TeeClusterAssignmentAction";
+            };
+
+            return TeeClusterAssignmentAction;
         })();
 
         SyncActionValue.ThreadPinAction = (function() {

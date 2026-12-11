@@ -4635,7 +4635,10 @@ export namespace proto {
                 WAIL = 38,
                 WORK_ANDROID = 39,
                 WORK_IOS = 40,
-                AUTOMOTIVE = 41
+                AUTOMOTIVE = 41,
+                WAIL_ALEXA = 42,
+                WAIL_WAI = 43,
+                WAIL_WINDOWS = 44
             }
 
             enum ReleaseChannel {
@@ -15500,6 +15503,7 @@ export namespace proto {
             localChatState?: (proto.Message.RequestWelcomeMessageMetadata.LocalChatState|null);
             welcomeTrigger?: (proto.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null);
             botAgentMetadata?: (proto.BotAgentMetadata.$Properties|null);
+            activationVariant?: (number|null);
             static create(properties: proto.Message.RequestWelcomeMessageMetadata.$Shape): proto.Message.RequestWelcomeMessageMetadata & proto.Message.RequestWelcomeMessageMetadata.$Shape;
             static create(properties?: proto.Message.RequestWelcomeMessageMetadata.$Properties): proto.Message.RequestWelcomeMessageMetadata;
             static encode(m: proto.Message.RequestWelcomeMessageMetadata.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -15515,6 +15519,7 @@ export namespace proto {
                 localChatState?: (proto.Message.RequestWelcomeMessageMetadata.LocalChatState|null);
                 welcomeTrigger?: (proto.Message.RequestWelcomeMessageMetadata.WelcomeTrigger|null);
                 botAgentMetadata?: (proto.BotAgentMetadata.$Properties|null);
+                activationVariant?: (number|null);
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.Message.RequestWelcomeMessageMetadata.$Properties;
@@ -17684,6 +17689,7 @@ export namespace proto {
         SHARED_DEVICE_SECRET_ACTION = 100,
         HATCH_CVM_SECRET_ACTION = 101,
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
+        TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
         SHARE_OWN_PN = 10001,
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003
@@ -20249,6 +20255,7 @@ export namespace proto {
         sharedDeviceSecretAction?: (proto.SyncActionValue.SharedDeviceSecretAction.$Properties|null);
         hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
+        teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
         static create(properties: proto.SyncActionValue.$Shape): proto.SyncActionValue & proto.SyncActionValue.$Shape;
         static create(properties?: proto.SyncActionValue.$Properties): proto.SyncActionValue;
         static encode(m: proto.SyncActionValue.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
@@ -20354,6 +20361,7 @@ export namespace proto {
             sharedDeviceSecretAction?: (proto.SyncActionValue.SharedDeviceSecretAction.$Properties|null);
             hatchCvmSecretAction?: (proto.SyncActionValue.HatchCVMSecretAction.$Properties|null);
             businessFolderChatPreferenceAction?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null);
+            teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
             $unknowns?: Uint8Array[];
         }
         type $Shape = {
@@ -20450,6 +20458,7 @@ export namespace proto {
           sharedDeviceSecretAction?: proto.SyncActionValue.SharedDeviceSecretAction.$Shape|null;
           hatchCvmSecretAction?: proto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
+          teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -23229,6 +23238,35 @@ export namespace proto {
                 $unknowns?: Uint8Array[];
             }
             type $Shape = proto.SyncActionValue.SyncActionMessageRange.$Properties;
+        }
+
+        interface ITeeClusterAssignmentAction extends proto.SyncActionValue.TeeClusterAssignmentAction.$Properties {
+        }
+
+        class TeeClusterAssignmentAction {
+            constructor(p?: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties);
+            $unknowns?: Uint8Array[];
+            clusterId?: (Uint8Array|null);
+            membershipPublicKey?: (Uint8Array|null);
+            tier?: (string|null);
+            static create(properties: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape): proto.SyncActionValue.TeeClusterAssignmentAction & proto.SyncActionValue.TeeClusterAssignmentAction.$Shape;
+            static create(properties?: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties): proto.SyncActionValue.TeeClusterAssignmentAction;
+            static encode(m: proto.SyncActionValue.TeeClusterAssignmentAction.$Properties, w?: $protobuf.Writer): $protobuf.Writer;
+            static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.TeeClusterAssignmentAction & proto.SyncActionValue.TeeClusterAssignmentAction.$Shape;
+            static fromObject(d: { [k: string]: any }): proto.SyncActionValue.TeeClusterAssignmentAction;
+            static toObject(m: proto.SyncActionValue.TeeClusterAssignmentAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            toJSON(): { [k: string]: any };
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace TeeClusterAssignmentAction {
+            interface $Properties {
+                clusterId?: (Uint8Array|null);
+                membershipPublicKey?: (Uint8Array|null);
+                tier?: (string|null);
+                $unknowns?: Uint8Array[];
+            }
+            type $Shape = proto.SyncActionValue.TeeClusterAssignmentAction.$Properties;
         }
 
         interface IThreadPinAction extends proto.SyncActionValue.ThreadPinAction.$Properties {
